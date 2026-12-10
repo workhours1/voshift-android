@@ -1,11 +1,15 @@
 {
   "name": "voshift-android-build",
   "private": true,
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "devDependencies": {
-    "@bubblewrap/cli": "1.28.1"
+    "@bubblewrap/cli": "1.28.1",
+    "extract-zip": "file:tools/runner-managed-zip"
   },
   "overrides": {
-    "tar": "8.1.7"
+    "tar": "8.1.7",
+    "extract-zip": "$extract-zip"
   }
 }

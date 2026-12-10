@@ -8,7 +8,7 @@
   "navigationColor": "#1e3a5f",
   "backgroundColor": "#f4f6fa",
   "enableNotifications": true,
-  "startUrl": "/app.html",
+  "startUrl": "/app.html?store=1",
   "iconUrl": "https://app.voshift.com/icon-512.png",
   "maskableIconUrl": "https://app.voshift.com/icon-512.png",
   "splashScreenFadeOutDuration": 300,

@@ -1,2 +1,3 @@
 voshift-release.keystore
 *.keystore
+node_modules/

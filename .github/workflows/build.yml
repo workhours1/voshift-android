@@ -16,9 +16,11 @@ jobs:
           java-version: '17'
       - run: npm i -g @bubblewrap/cli
       - name: Restore keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: |
-          printf "%s" "${{ secrets.KEYSTORE_B64 }}" | tr -d " \r\n" | base64 -d > voshift-release.keystore
-          echo "size=$(stat -c %s voshift-release.keystore) sha=$(sha256sum voshift-release.keystore | cut -c1-16) b64len=$(printf "%s" "${{ secrets.KEYSTORE_B64 }}" | wc -c)"
+          umask 077
+          printf "%s" "$KEYSTORE_B64" | tr -d " \r\n" | base64 -d > voshift-release.keystore
       - name: Build
         env:
           BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -36,6 +38,9 @@ jobs:
           cp app/build/outputs/bundle/release/app-release.aab app-release-bundle.aab
           jarsigner -keystore voshift-release.keystore -storepass "$BUBBLEWRAP_KEYSTORE_PASSWORD" -keypass "$BUBBLEWRAP_KEY_PASSWORD" app-release-bundle.aab voshift
           $BT/apksigner verify --print-certs app-release-signed.apk | head -5
+      - name: Remove signing keystore
+        if: always()
+        run: rm -f voshift-release.keystore
       - uses: actions/upload-artifact@v4
         with:
           name: voshift-android

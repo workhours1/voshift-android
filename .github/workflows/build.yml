@@ -27,6 +27,7 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --ignore-scripts
+      - run: npm audit --audit-level=high
       - name: Restore keystore
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}

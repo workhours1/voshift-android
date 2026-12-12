@@ -10,7 +10,7 @@
   "enableNotifications": true,
   "startUrl": "/app.html",
   "iconUrl": "https://app.voshift.com/icon-512.png",
-  "maskableIconUrl": "https://app.voshift.com/icon-512.png",
+  "maskableIconUrl": "https://app.voshift.com/icon-maskable-512.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": { "path": "./voshift-release.keystore", "alias": "voshift" },
   "appVersionName": "3.165",
